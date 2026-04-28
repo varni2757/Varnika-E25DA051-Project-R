@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Nature Welcome</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+
+    /* NATURE BACKGROUND IMAGE */
+    background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+p {
+    margin: 10px 0 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+    <h1>🌿 Nature Image Viewer</h1>
+    <p>Explore Beautiful Nature Scenes</p>
+    <button class="btn btn-success" onclick="goNext()">Enter</button>
+</div>
+
+<script>
+function goNext(){
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

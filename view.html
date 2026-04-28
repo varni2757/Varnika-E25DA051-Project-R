@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Image Viewer</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.btn-theme {
+    margin: 10px;
+    border-radius: 20px;
+}
+
+.image-container {
+    margin-top: 30px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.image-container img:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌟 Theme Based Image Viewer</h1>
+
+<div class="container">
+    <button class="btn btn-success btn-theme" onclick="loadImages('nature')">Nature</button>
+    <button class="btn btn-primary btn-theme" onclick="loadImages('city')">City</button>
+    <button class="btn btn-dark btn-theme" onclick="loadImages('space')">Space</button>
+</div>
+
+<div class="container image-container">
+    <div class="row" id="gallery"></div>
+</div>
+
+<script>
+  const images = {
+    nature: [
+        {url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470", name: "River"},
+        {url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee", name: "Mountain"},
+        {url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e", name: "Beach"}
+    ],
+    city: [
+        {url: "https://images.unsplash.com/photo-1494526585095-c41746248156", name: "City Night"},
+        {url: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade", name: "Home"},
+        {url: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b", name: "Street"}
+    ],
+    space: [
+        {url: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa", name: "Galaxy"},
+        {url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564", name: "Stars"},
+        {url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa", name: "Planets"}
+    ]
+};
+
+function loadImages(theme) {
+    let gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+
+    images[theme].forEach(img => {
+        gallery.innerHTML += `
+            <div class="col-md-4 mb-4 text-center">
+                <a href="view.html?img=${img.url}">
+                    <img src="${img.url}" class="img-fluid shadow">
+                </a>
+                <p>${img.name}</p>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
